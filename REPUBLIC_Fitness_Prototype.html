@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REPUBLIC — Train with purpose</title>
+<style>
+:root{--bg:#0b0d0f;--panel:#13171b;--panel2:#191f24;--line:#293139;--text:#f3f5f6;--muted:#98a2aa;--accent:#d7ff64;--soft:#252d33;--danger:#ff9c91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.sidebar{background:#0e1114;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{font-size:22px;font-weight:850;letter-spacing:.16em}.brand span{color:var(--accent)}
+.tag{font-size:10px;color:var(--muted);letter-spacing:.2em;margin-top:5px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:var(--muted);padding:12px 13px;text-align:left;border-radius:9px;font-weight:650}
+.nav button.active,.nav button:hover{background:var(--soft);color:var(--text)}.nav button.active:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 10px 2px 0}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.6}
+main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:15px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0 7px}.sub{color:var(--muted);margin:0;line-height:1.5}
+.pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.metric-label{color:var(--muted);font-size:12px;font-weight:650}.metric{font-size:31px;font-weight:800;letter-spacing:-.04em;margin-top:10px}.metric-note{font-size:11px;color:var(--muted);margin-top:5px}
+.section-title{font-size:16px;font-weight:800;margin:0 0 16px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:0;background:var(--accent);color:#10140a;font-weight:800;padding:11px 15px;border-radius:9px}.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.small{padding:8px 11px;font-size:12px}
+.list{display:grid;gap:10px}.item{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}.item strong{display:block;font-size:13px}.item small{color:var(--muted);display:block;margin-top:4px}
+input,select,textarea{background:#0e1215;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:8px;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px;font-weight:700}.field.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.bar{height:8px;background:#273038;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.exercise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exercise{padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.exercise b{font-size:13px}.exercise small{display:block;color:var(--muted);margin-top:5px}
+.notice{border-left:3px solid var(--accent);padding:12px 14px;background:#171d1b;color:#cbd3ca;font-size:12px;line-height:1.55;border-radius:0 8px 8px 0}
+.hidden{display:none!important}.muted{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.chart{height:130px;display:flex;align-items:end;gap:12px;padding:12px 5px 0}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;height:100%}.chart-col i{width:100%;max-width:34px;background:var(--accent);border-radius:5px 5px 2px 2px;min-height:3px}.chart-col small{color:var(--muted);font-size:10px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.footer-note{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.5}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:18px}.tag,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button.active:before{display:none}main{padding:24px 16px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 6}}
+@media(max-width:560px){.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.form,.exercise-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.pill{display:none}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div><div class="brand">REP<span>U</span>BLIC</div><div class="tag">TRAIN WITH PURPOSE</div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="overview">Overview</button>
+    <button data-page="workouts">Workouts</button>
+    <button data-page="library">Exercise library</button>
+    <button data-page="progress">Progress</button>
+    <button data-page="membership">Membership</button>
+  </nav>
+  <div class="sidebar-bottom">YOUR TRAINING. YOUR DATA.<br>Prototype 01 · Saved on this device</div>
+</aside>
+<main>
+  <div class="topbar">
+    <div><div class="eyebrow" id="pageEyebrow">YOUR TRAINING SPACE</div><h1 id="pageTitle">Make every session count.</h1><p class="sub" id="pageSub">A clear view of your training, without the noise.</p></div>
+    <div class="pill" id="todayPill"></div>
+  </div>
+
+  <section id="page-overview" class="page">
+    <div class="grid">
+      <div class="card span-3"><div class="metric-label">WORKOUTS LOGGED</div><div class="metric" id="metricWorkouts">0</div><div class="metric-note">Sessions recorded</div></div>
+      <div class="card span-3"><div class="metric-label">EXERCISES LOGGED</div><div class="metric" id="metricExercises">0</div><div class="metric-note">Across all sessions</div></div>
+      <div class="card span-3"><div class="metric-label">THIS WEEK</div><div class="metric" id="metricWeek">0</div><div class="metric-note">Sessions this week</div></div>
+      <div class="card span-3"><div class="metric-label">PERSONAL RECORDS</div><div class="metric" id="metricPRs">0</div><div class="metric-note">Best recorded weight per exercise</div></div>
+      <div class="card span-7">
+        <div class="row"><h2 class="section-title">Recent training</h2><button class="btn small" onclick="openWorkoutModal()">+ Log workout</button></div>
+        <div id="recentList" class="list"><div class="empty">Your logged sessions will appear here.</div></div>
+      </div>
+      <div class="card span-5">
+        <h2 class="section-title">Weekly consistency</h2><p class="muted" style="font-size:12px;margin-top:-8px">Sessions logged over the last 7 days</p>
+        <div class="chart" id="weeklyChart"></div>
+        <div class="notice" style="margin-top:16px">Progress is personal. Use your training history to guide steady, sustainable practice—and make room for recovery.</div>
+      </div>
+      <div class="card span-12">
+        <div class="row"><div><h2 class="section-title" style="margin-bottom:5px">Quick start</h2><p class="sub">Record a session to begin building your training history.</p></div><button class="btn" onclick="openWorkoutModal()">Start logging</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-workouts" class="page hidden">
+    <div class="row" style="margin-bottom:16px"><div><h2 class="section-title" style="margin:0">Your workout log</h2><p class="sub">Add sessions and review what you've recorded.</p></div><button class="btn" onclick="openWorkoutModal()">+ Log workout</button></div>
+    <div class="card"><div id="workoutTable"></div></div>
+  </section>
+
+  <section id="page-library" class="page hidden">
+    <div class="row" style="margin-bottom:16px"><div><h2 class="section-title" style="margin:0">Exercise library</h2><p class="sub">A starter reference library. Filter by muscle group.</p></div><select id="muscleFilter" style="max-width:190px" onchange="renderLibrary()"><option value="All">All muscle groups</option><option>Chest</option><option>Back</option><option>Shoulders</option><option>Arms</option><option>Legs</option><option>Core</option></select></div>
+    <div class="card"><div class="exercise-grid" id="exerciseGrid"></div></div>
+    <p class="footer-note">Exercise selection should match your experience, available equipment, and comfort. Use sound technique and ask a qualified coach for help when needed.</p>
+  </section>
+
+  <section id="page-progress" class="page hidden">
+    <div class="grid">
+      <div class="card span-12"><h2 class="section-title">Personal records</h2><p class="sub" style="margin-top:-8px">Highest weight you've logged for each exercise. Records are calculated from your entries.</p><div id="prTable" style="margin-top:14px"></div></div>
+      <div class="card span-12"><h2 class="section-title">Training history</h2><div id="historyTable"></div></div>
+    </div>
+  </section>
+
+  <section id="page-membership" class="page hidden">
+    <div class="grid">
+      <div class="card span-6"><div class="eyebrow">START HERE</div><h2 style="font-size:28px;margin:12px 0 6px">Free</h2><p class="sub">The prototype essentials.</p><h2 style="font-size:30px;margin:20px 0">$0 <span class="muted" style="font-size:13px;font-weight:500">/ forever</span></h2><ul class="muted" style="line-height:2;font-size:13px;padding-left:18px"><li>Workout logging</li><li>Exercise library</li><li>Training history</li><li>Basic personal records</li></ul><button class="btn secondary" disabled>Current prototype</button></div>
+      <div class="card span-6" style="border-color:#71804b"><div class="eyebrow">FUTURE PLAN</div><h2 style="font-size:28px;margin:12px 0 6px">Premium</h2><p class="sub">A possible future subscription—not available yet.</p><h2 style="font-size:30px;margin:20px 0">$7.99 <span class="muted" style="font-size:13px;font-weight:500">/ month · proposed</span></h2><ul class="muted" style="line-height:2;font-size:13px;padding-left:18px"><li>Advanced training analytics</li><li>Saved workout templates</li><li>Custom exercise collections</li><li>Cloud sync across devices</li></ul><button class="btn" onclick="alert('Subscriptions are not connected in this prototype. No payment will be taken.')">Coming later</button></div>
+      <div class="card span-12"><div class="notice">This is a functional front-end prototype. It does not create user accounts, sync data between devices, or take payments. Workout entries are saved in this browser on this device only.</div></div>
+    </div>
+  </section>
+  <p class="footer-note">REPUBLIC is a working concept name. This prototype is for personal organization and general fitness tracking, not medical advice or a personalized training prescription.</p>
+</main>
+</div>
+
+<div class="modal-backdrop hidden" id="workoutModal">
+  <div class="modal">
+    <div class="modal-head"><div><div class="eyebrow">SESSION ENTRY</div><h2 style="margin:5px 0 0">Log a workout</h2></div><button class="btn ghost small" onclick="closeWorkoutModal()">Close</button></div>
+    <form id="workoutForm">
+      <div class="form">
+        <div class="field"><label for="workoutName">Workout name</label><input id="workoutName" placeholder="e.g. Upper body" required maxlength="50"></div>
+        <div class="field"><label for="workoutDate">Date</label><input id="workoutDate" type="date" required></div>
+        <div class="field"><label for="exerciseName">Exercise</label><input id="exerciseName" list="exerciseOptions" placeholder="e.g. Dumbbell press" required maxlength="60"><datalist id="exerciseOptions"></datalist></div>
+        <div class="field"><label for="muscleGroup">Muscle group</label><select id="muscleGroup"><option>Chest</option><option>Back</option><option>Shoulders</option><option>Arms</option><option>Legs</option><option>Core</option><option>Full body</option><option>Other</option></select></div>
+        <div class="field"><label for="sets">Sets</label><input id="sets" type="number" min="1" max="30" value="3" required></div>
+        <div class="field"><label for="reps">Reps per set</label><input id="reps" type="number" min="1" max="100" value="10" required></div>
+        <div class="field"><label for="weight">Weight (optional)</label><input id="weight" type="number" min="0" step="0.5" placeholder="e.g. 40"></div>
+        <div class="field"><label for="unit">Unit</label><select id="unit"><option>lb</option><option>kg</option><option>bodyweight</option></select></div>
+        <div class="field full"><label for="workoutNotes">Notes (optional)</label><textarea id="workoutNotes" rows="2" placeholder="How did the session feel?"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:18px"><span class="muted" style="font-size:11px">One exercise entry per log. Add more entries in the same session separately.</span><button class="btn" type="submit">Save workout</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const exercises = [
+["Barbell bench press","Chest","Compound"],["Dumbbell press","Chest","Compound"],["Push-up","Chest","Bodyweight"],["Cable fly","Chest","Isolation"],
+["Lat pulldown","Back","Compound"],["Seated cable row","Back","Compound"],["One-arm dumbbell row","Back","Compound"],["Assisted pull-up","Back","Bodyweight"],
+["Overhead press","Shoulders","Compound"],["Lateral raise","Shoulders","Isolation"],["Rear delt fly","Shoulders","Isolation"],
+["Biceps curl","Arms","Isolation"],["Triceps pushdown","Arms","Isolation"],["Hammer curl","Arms","Isolation"],
+["Goblet squat","Legs","Compound"],["Leg press","Legs","Compound"],["Romanian deadlift","Legs","Compound"],["Leg curl","Legs","Isolation"],["Calf raise","Legs","Isolation"],
+["Plank","Core","Bodyweight"],["Dead bug","Core","Bodyweight"],["Cable crunch","Core","Isolation"]
+];
+let logs = JSON.parse(localStorage.getItem("republicLogs") || "[]");
+const $ = id => document.getElementById(id);
+const today = new Date();
+$("todayPill").textContent = today.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+$("workoutDate").value = today.toISOString().slice(0,10);
+$("exerciseOptions").innerHTML = exercises.map(e=>`<option value="${e[0]}">`).join("");
+function save(){localStorage.setItem("republicLogs",JSON.stringify(logs));renderAll()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmtDate(d){if(!d)return "—";return new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function weekStart(){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6);return d}
+function renderOverview(){
+ $("metricWorkouts").textContent=logs.length;
+ $("metricExercises").textContent=logs.length;
+ $("metricWeek").textContent=logs.filter(x=>new Date(x.date+"T12:00:00")>=weekStart()).length;
+ const prs={};logs.forEach(x=>{if(x.weight!==null && x.unit!=="bodyweight"){let k=x.exercise+" ("+x.unit+")";prs[k]=Math.max(prs[k]||0,x.weight)}});
+ $("metricPRs").textContent=Object.keys(prs).length;
+ const recent=[...logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ $("recentList").innerHTML=recent.length?recent.map(x=>`<div class="item"><div><strong>${esc(x.name)} · ${esc(x.exercise)}</strong><small>${fmtDate(x.date)} · ${x.sets} sets × ${x.reps} reps${x.weight!==null?" · "+x.weight+" "+esc(x.unit):""}</small></div><span class="muted" style="font-size:11px">${esc(x.group)}</span></div>`).join(""):'<div class="empty">No workouts yet. Log your first session to get started.</div>';
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().slice(0,10);days.push({key,label:d.toLocaleDateString(undefined,{weekday:"short"}),n:logs.filter(x=>x.date===key).length})}
+ const max=Math.max(1,...days.map(x=>x.n));
+ $("weeklyChart").innerHTML=days.map(x=>`<div class="chart-col"><i style="height:${Math.max(3,x.n/max*85)}%"></i><small>${x.label}</small></div>`).join("");
+}
+function renderWorkouts(){
+ const sorted=[...logs].sort((a,b)=>b.date.localeCompare(a.date));
+ $("workoutTable").innerHTML=sorted.length?`<table><thead><tr><th>Date</th><th>Session</th><th>Exercise</th><th>Sets × reps</th><th>Load</th><th></th></tr></thead><tbody>${sorted.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.name)}</td><td>${esc(x.exercise)}</td><td>${x.sets} × ${x.reps}</td><td>${x.weight===null?"—":x.weight+" "+esc(x.unit)}</td><td><button class="btn ghost small" onclick="deleteLog('${x.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">Your workout log is empty.</div>';
+}
+function renderLibrary(){
+ const filter=$("muscleFilter").value;
+ const list=exercises.filter(e=>filter==="All"||e[1]===filter);
+ $("exerciseGrid").innerHTML=list.map(e=>`<div class="exercise"><b>${e[0]}</b><small>${e[1]} · ${e[2]}</small></div>`).join("");
+}
+function renderProgress(){
+ const prs={};logs.forEach(x=>{if(x.weight!==null&&x.unit!=="bodyweight"){let k=x.exercise+" ("+x.unit+")";if(!prs[k]||x.weight>prs[k].weight)prs[k]={weight:x.weight,date:x.date}}});
+ const keys=Object.keys(prs).sort();
+ $("prTable").innerHTML=keys.length?`<table><thead><tr><th>Exercise</th><th>Best logged load</th><th>Date</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${esc(k)}</td><td>${prs[k].weight}</td><td>${fmtDate(prs[k].date)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">Personal records will appear after you log exercises with a weight.</div>';
+ const sorted=[...logs].sort((a,b)=>b.date.localeCompare(a.date));
+ $("historyTable").innerHTML=sorted.length?`<table><thead><tr><th>Date</th><th>Session</th><th>Exercise</th><th>Muscle group</th></tr></thead><tbody>${sorted.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.name)}</td><td>${esc(x.exercise)}</td><td>${esc(x.group)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">No training history yet.</div>';
+}
+function renderAll(){renderOverview();renderWorkouts();renderLibrary();renderProgress()}
+const pageCopy={overview:["YOUR TRAINING SPACE","Make every session count.","A clear view of your training, without the noise."],workouts:["SESSION HISTORY","Your workouts.","Every session, in one place."],library:["MOVEMENT REFERENCE","Know your movements.","Browse the starter exercise library."],progress:["YOUR HISTORY","Progress you can see.","Review the numbers you've chosen to track."],membership:["REPUBLIC PLUS","More, when you're ready.","A preview of the future membership model."]};
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+b.dataset.page).classList.remove("hidden");let c=pageCopy[b.dataset.page];$("pageEyebrow").textContent=c[0];$("pageTitle").textContent=c[1];$("pageSub").textContent=c[2]}));
+function openWorkoutModal(){$("workoutModal").classList.remove("hidden")}
+function closeWorkoutModal(){$("workoutModal").classList.add("hidden")}
+$("workoutModal").addEventListener("click",e=>{if(e.target===$("workoutModal"))closeWorkoutModal()});
+$("workoutForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const weightVal=$("weight").value;
+ logs.push({id:Date.now().toString(),name:$("workoutName").value.trim(),date:$("workoutDate").value,exercise:$("exerciseName").value.trim(),group:$("muscleGroup").value,sets:Number($("sets").value),reps:Number($("reps").value),weight:weightVal===""?null:Number(weightVal),unit:$("unit").value,notes:$("workoutNotes").value.trim()});
+ save();$("workoutForm").reset();$("workoutDate").value=today.toISOString().slice(0,10);$("sets").value=3;$("reps").value=10;closeWorkoutModal();
+});
+function deleteLog(id){if(confirm("Delete this workout entry?")){logs=logs.filter(x=>x.id!==id);save()}}
+renderAll();
+</script>
+</body>
+</html>
